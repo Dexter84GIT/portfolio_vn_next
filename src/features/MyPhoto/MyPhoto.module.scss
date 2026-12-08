@@ -1,0 +1,71 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.wrap {
+	transition: .3s ease-in;
+	position: absolute;
+	right: 20%;
+	top: 25%;
+	z-index: 5;
+	transform: rotate(10deg);
+	width: 35rem;
+	cursor: pointer;
+	box-shadow: -2px 2px 2px 0px #0000000d;
+	& img {
+		width: 100%;
+		height: auto;
+	}
+
+	&:hover .label {
+		opacity: 1;
+	}
+	@include m.mobile {
+		width: 20rem;
+		top: 15%;
+		right: 10%;
+	}
+}
+
+.border {
+	background: white;
+	padding: 1rem;
+	@include m.mobile {
+		padding: 0.5rem;
+	}
+	& p {
+		font-size: 2rem;
+		color: v.$red;
+		line-height: normal;
+		@include m.mobile {
+			font-size: 1.4rem;
+		}
+	}
+}
+
+.label {
+	opacity: 1;
+	position: absolute;
+	bottom: -5rem;
+	left: -3rem;
+	transform: rotate(-10deg);
+	background: v.$black;
+	opacity: 0;
+	@include m.mobile {
+		opacity: 1;
+		transform: rotate(0deg);
+		left: 5rem;
+		bottom: -3rem;
+	}
+}
+.heart {
+	position: absolute;
+	bottom: 7rem;
+	right: 1rem;
+	max-width: 7rem;
+	transform: rotate(-20deg);
+	@include m.mobile {
+		top: 1rem;
+		right: 1rem;
+		max-width: 5rem;
+	}
+}

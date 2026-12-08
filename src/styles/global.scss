@@ -1,0 +1,34 @@
+@use './variables' as v;
+@use './mixins' as m;
+@use './fonts';
+
+html {
+	font-size: 10px;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "Fuzzy Bubbles", sans-serif;
+}
+
+body {
+	min-height: 0px;
+	overflow: hidden;
+	padding: 0;
+	margin: 0;
+}
+
+.label {
+	border-radius: 10rem;
+	font-size: 2rem;
+	font-weight: 500;
+	color: white;
+	padding: 0.5rem 2rem;
+	background: v.$black;
+	border: 3px solid v.$red;
+	width: fit-content;
+	transition: .3s ease;
+	opacity: 0;
+	@include m.mobile {
+		font-size: 1.5rem;
+	}
+}

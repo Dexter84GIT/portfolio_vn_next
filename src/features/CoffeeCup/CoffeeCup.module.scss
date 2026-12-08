@@ -1,0 +1,16 @@
+@use '../../styles/mixins' as m;
+
+.wrap {
+	position: absolute;
+	transition: .3s ease-in;
+	width: 40rem;
+	right: -5%;
+	bottom: -10%;
+	& img {
+		width: 100%;
+		height: auto;
+	}
+	@include m.mobile {
+		width: 18rem;
+	}
+}

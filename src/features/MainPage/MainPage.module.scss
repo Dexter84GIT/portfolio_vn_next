@@ -1,0 +1,132 @@
+@use '../../styles/mixins' as m;
+
+.wrap {
+	position: relative;
+	transition: .3s ease-in;
+	overflow: hidden;
+	width: 100%;
+	height: 100vh;
+	background: url(../../assets/wood.webp) no-repeat center /cover;
+
+	&:has([data-interactive="keyBoard"]:hover) {
+
+		& [data-interactive="keyBoard"] {
+			transform: translateX(-45%) translateY(-35%) rotate(5deg);
+			z-index: 40;
+		}
+
+		:global(.myPhoto) {
+			transform: translateX(5rem) translateY(5rem) rotate(20deg);
+		}
+
+		:global(.redPen) {
+			transform: translateX(5rem) translateY(5rem) rotate(50deg);
+		}
+
+		:global(.coffeeCup) {
+			transform: translateX(5rem) translateY(5rem) rotate(50deg);
+		}
+	}
+
+	&:has([data-interactive="redPen"]:hover) {
+		[data-interactive="redPen"] {
+			transform: translateX(5rem) rotate(100deg);
+		}
+
+		:global(.myPhoto) {
+			transform: translateX(-5rem) translateY(5rem) rotate(-10deg);
+		}
+	}
+
+	&:has([data-interactive="myPhoto"]:hover) {
+		[data-interactive="myPhoto"] {
+			transform: translateX(5rem) rotate(15deg);
+		}
+
+		:global(.redPen) {
+			transform: translateX(-15rem) translateY(-5rem) rotate(50deg);
+		}
+
+		:global(.keyBoard) {
+			transform: translateX(-50%) translateY(-70%) rotate(2deg);
+		}
+
+		:global(.coffeeCup) {
+			right: -15rem;
+			bottom: -15rem;
+			transform: rotate(20deg);
+		}
+
+		:global(.mobilePhone) {
+			left: 5rem;
+			transform: rotate(-20deg);
+		}
+	}
+	@include m.mobile {
+		position: relative;
+	}
+}
+
+.openProjects {
+	& [data-interactive="keyBoard"] {
+		transform: translateX(-45%) translateY(-80%) rotate(-1deg);
+		z-index: 160;
+		pointer-events: none;
+	}
+
+	:global(.myPhoto) {
+		right: -20rem;
+		top: 10%;
+		transform: rotate(-5deg);
+	}
+
+	:global(.coffeeCup) {
+		right: -25rem;
+		bottom: -25rem;
+	}
+
+	:global(.redPen) {
+		left: 5rem;
+		top: 10rem;
+		transform: rotate(20deg);
+		z-index: 161;
+	}
+
+	:global(.mobilePhone) {
+		left: 7rem;
+		bottom: -20rem;
+		transform: rotate(-25deg);
+	}
+}
+
+.openAbout {
+	& [data-interactive="keyBoard"] {
+		transform: translateX(-45%) translateY(-80%) rotate(-1deg);
+		z-index: 160;
+		pointer-events: none;
+	}
+
+	:global(.myPhoto) {
+		right: -20rem;
+		top: 10%;
+		transform: rotate(-5deg);
+	}
+
+	:global(.coffeeCup) {
+		right: -25rem;
+		bottom: -25rem;
+	}
+
+	:global(.redPen) {
+		left: 5rem;
+		top: 10rem;
+		transform: rotate(20deg);
+		z-index: 90;
+	}
+
+	:global(.mobilePhone) {
+		left: 7rem;
+		bottom: -20rem;
+		transform: rotate(-25deg);
+	}
+}

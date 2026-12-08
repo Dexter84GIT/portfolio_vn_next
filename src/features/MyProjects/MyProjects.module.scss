@@ -1,0 +1,68 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.wrap {
+	position: fixed;
+	width: 100%;
+	height: 100%;
+	left: 0px;
+	top: 0px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 150;
+	background: #00000020;
+}
+
+.modal {
+	position: relative;
+	transform: translateY(100%) rotate(4deg);
+	transition: .5s ease;
+	width: 80rem;
+	height: 50rem;
+	z-index: 160;
+	background: #ffffff;
+}
+
+.open {
+	transform: rotate(4deg);
+	animation: isOpen .5s;
+	& .modal {
+		animation: isOpen .5s;
+		transform: translateY(0%) rotate(4deg);
+	}
+}
+
+@keyframes isOpen {
+	0% {
+		transform: rotate(0deg) translateY(100%);
+		opacity: 0;
+	}
+
+	100% {
+		transform:  translateY(0%) rotate(4deg);
+		opacity: 1;
+	}
+}
+
+.close {
+	position: absolute;
+	left: -5rem;
+	bottom: -5rem;
+	width: 5rem;
+	height: 5rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: v.$red;
+	cursor: pointer;
+	z-index: 160;
+
+	& svg {
+		color: white
+	}
+	@include m.mobile {
+		left: 50%;
+	}
+}

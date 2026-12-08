@@ -1,0 +1,22 @@
+@use '../../styles/mixins' as m;
+
+.wrap {
+	position: absolute;
+	transition: .4s ease-out;
+	left: 20%;
+	top: 40%;
+	transform: rotate(75deg);
+	width: 40rem;
+	z-index: 15;
+	cursor: pointer;
+
+	& img {
+		width: 100%;
+		height: auto;
+	}
+	@include m.mobile {
+		width: 15rem;
+		left: 0%;
+		top: 25%;
+	}
+}
