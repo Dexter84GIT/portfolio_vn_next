@@ -118,8 +118,8 @@
 		right: 2rem;
 		transform: rotate(-5deg);
 		@include m.mobile {
-			top: 4rem;
-			right: 3rem;
+			top: 7rem;
+			right: 2rem;
 			transform: rotate(5deg);
 		}
 	}
@@ -134,7 +134,7 @@
 		}
 	}
 	&:nth-child(4) {
-		bottom: 5rem;
+		bottom: 1rem;
 		right: 2rem;
 		transform: rotate(-5deg);
 		@include m.mobile {
