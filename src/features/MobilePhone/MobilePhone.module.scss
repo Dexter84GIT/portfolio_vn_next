@@ -34,6 +34,11 @@
 		height: 30rem;
 		bottom: -5%;
 	}
+	@include m.tablet {
+		width: 22rem;
+		height: 44rem;
+		bottom: 0px;
+	}
 }
 
 .body {
@@ -51,6 +56,9 @@
 		opacity: 0;
 		transition: .3s ease-in;
 		@include m.mobile {
+			opacity: 1;
+		}
+		@include m.tablet {
 			opacity: 1;
 		}
 	}

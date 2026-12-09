@@ -21,6 +21,10 @@
 		width: 150%;
 		left: 60%;
 	}
+	@include m.tablet {
+		width: 150%;
+			transform: translateX(-50%) translateY(-70%) rotate(2deg);
+	}
 }
 .label {
 	position: absolute;
@@ -30,5 +34,9 @@
 	@include m.mobile {
 		opacity: 1;
 		bottom: 1rem;
+	}
+	@include m.tablet {
+		left: 30rem;
+		bottom: -2rem;
 	}
 }

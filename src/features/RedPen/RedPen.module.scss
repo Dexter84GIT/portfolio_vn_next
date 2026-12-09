@@ -19,4 +19,9 @@
 		left: 0%;
 		top: 25%;
 	}
+	@include m.tablet {
+		width: 27rem;
+		top: 18%;
+		transform: rotate(24deg);
+	}
 }

@@ -17,10 +17,18 @@
 
 		:global(.myPhoto) {
 			transform: translateX(5rem) translateY(5rem) rotate(20deg);
+
+			@include m.tablet {
+				transform: translateX(2rem) translateY(15rem);
+			}
 		}
 
 		:global(.redPen) {
 			transform: translateX(5rem) translateY(5rem) rotate(50deg);
+
+			@include m.tablet {
+				transform: translateX(5rem) translateY(18rem) rotate(75deg);
+			}
 		}
 
 		:global(.coffeeCup) {
@@ -31,6 +39,10 @@
 	&:has([data-interactive="redPen"]:hover) {
 		[data-interactive="redPen"] {
 			transform: translateX(5rem) rotate(100deg);
+
+			@include m.tablet {
+				transform: translateX(-5rem) rotate(35deg);
+			}
 		}
 
 		:global(.myPhoto) {
@@ -62,6 +74,28 @@
 			transform: rotate(-20deg);
 		}
 	}
+
+	&:has([data-interactive="coffeeCup"]:hover) {
+		[data-interactive="coffeeCup"] {
+			transform: translateX(8rem) translateY(3rem) rotate(15deg);
+		}
+	}
+
+	&:has([data-interactive="mobilePhone"]:hover) {
+		[data-interactive="mobilePhone"] {
+			z-index: 50;
+		}
+		[data-interactive="redPen"] {
+			transform: translateX(8rem) translateY(3rem) rotate(75deg);
+			@include m.smart {
+				transform: translateX(1rem) translateY(1rem), rotate(5deg);
+			}
+		}
+		[data-interactive="myPhoto"] {
+			transform: translateX(1rem) translateY(5rem) rotate(25deg);
+		}
+	}
+
 	@include m.mobile {
 		position: relative;
 	}

@@ -1,10 +1,28 @@
+$iphone: 400px;
+$smart: 480px;
 $mobile: 576px;
-$tablet: 1024px;
-$macbook: 1400px;
+$tablet: 768px;
+$macbook: 1024px;
+$laptop: 1200px;
 $desktop: 1920px;
 
+@mixin iphone {
+	@media (max-width: $iphone) {
+		@content;
+	}
+}
+@mixin smart {
+	@media (max-width: $smart) {
+		@content;
+	}
+}
 @mixin mobile {
 	@media (max-width: $mobile) {
+		@content;
+	}
+}
+@mixin tablet {
+	@media (max-width: $tablet) {
 		@content;
 	}
 }
