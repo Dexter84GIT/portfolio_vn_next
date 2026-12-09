@@ -21,12 +21,13 @@
 	width: 80rem;
 	height: 50rem;
 	z-index: 160;
-	background: #ffffff;
+	background: #e6e6e0;
 }
 
 .open {
 	transform: rotate(4deg);
 	animation: isOpen .5s;
+
 	& .modal {
 		animation: isOpen .5s;
 		transform: translateY(0%) rotate(4deg);
@@ -40,7 +41,7 @@
 	}
 
 	100% {
-		transform:  translateY(0%) rotate(4deg);
+		transform: translateY(0%) rotate(4deg);
 		opacity: 1;
 	}
 }
@@ -62,7 +63,79 @@
 	& svg {
 		color: white
 	}
+
 	@include m.mobile {
 		left: 50%;
+	}
+}
+
+.content {
+	position: relative;
+	padding: 2rem;
+	height: 100%;
+}
+
+.item {
+	position: absolute;
+	box-shadow: 0px 2px 2px 2px #00000029;
+	background: #ffffff;
+	display: flex;
+	flex-direction: column;
+	width: 30rem;
+	height: auto;
+	align-items: center;
+	padding: 1rem;
+	text-decoration: none;
+	color: v.$black;
+	font-size: 1.5rem;
+	text-align: center;
+	user-select: none;
+	@include m.mobile {
+		width: 20rem;
+		font-size: 1.3rem;
+	}
+	& img {
+		width: 100%;
+		height: auto;
+	}
+
+	&:nth-child(1) {
+		top: 1rem;
+		left: 2rem;
+		transform: rotate(-10deg);
+		@include m.mobile {
+			top: 3rem;
+			left: -2rem;
+		}
+	}
+
+	&:nth-child(2) {
+		top: 5rem;
+		right: 2rem;
+		transform: rotate(-5deg);
+		@include m.mobile {
+			top: 4rem;
+			right: 3rem;
+			transform: rotate(5deg);
+		}
+	}
+
+	&:nth-child(3) {
+		bottom: 5rem;
+		left: 2rem;
+		transform: rotate(5deg);
+		@include m.mobile {
+			bottom: 10rem;
+			transform: rotate(-15deg);
+		}
+	}
+	&:nth-child(4) {
+		bottom: 5rem;
+		right: 2rem;
+		transform: rotate(-5deg);
+		@include m.mobile {
+			bottom: 12rem;
+			right: -1rem;
+		}
 	}
 }

@@ -21,7 +21,11 @@
 		bottom: -20%;
 		right: -20%;
 	}
-
+	@include m.smart {
+		width: 25rem;
+		bottom: -4%;
+		right: -20%;
+	}
 	@include m.iphone {
 		width: 25rem;
 		bottom: -10%;

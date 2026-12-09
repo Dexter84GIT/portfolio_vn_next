@@ -29,9 +29,12 @@
 		width: 150%;
 		left: 60%;
 	}
-
+		@include m.smart {
+		width: 180%;
+left: 50%;
+	}
 	@include m.iphone {
-		width: 250%;
+		width: 200%;
 		left: 60%;
 	}
 }
@@ -42,8 +45,6 @@
 	left: 10rem;
 	transform: rotate(5deg) translateY(5rem);
 
-
-
 	@include m.tablet {
 		left: 30rem;
 		bottom: -2rem;
@@ -53,4 +54,5 @@
 		opacity: 1;
 		bottom: 1rem;
 	}
+
 }

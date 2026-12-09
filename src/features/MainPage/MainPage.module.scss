@@ -21,6 +21,9 @@
 			@include m.tablet {
 				transform: translateX(2rem) translateY(15rem);
 			}
+			@include m.mobile {
+				transform: translateX(5rem) translateY(5rem) rotate(5deg);
+			}
 		}
 
 		:global(.redPen) {
@@ -28,6 +31,9 @@
 
 			@include m.tablet {
 				transform: translateX(5rem) translateY(18rem) rotate(75deg);
+			}
+			@include m.mobile {
+				transform: translateX(1rem) translateY(5rem) rotate(20deg);
 			}
 		}
 
@@ -37,7 +43,7 @@
 	}
 
 	&:has([data-interactive="redPen"]:hover) {
-		[data-interactive="redPen"] {
+		& [data-interactive="redPen"] {
 			transform: translateX(5rem) rotate(100deg);
 
 			@include m.tablet {
@@ -47,11 +53,14 @@
 
 		:global(.myPhoto) {
 			transform: translateX(-5rem) translateY(5rem) rotate(-10deg);
+			@include m.mobile {
+				transform: translateX(4rem) translateY(5rem) rotate(-10deg);
+			}
 		}
 	}
 
 	&:has([data-interactive="myPhoto"]:hover) {
-		[data-interactive="myPhoto"] {
+		& [data-interactive="myPhoto"] {
 			transform: translateX(5rem) rotate(15deg);
 		}
 
@@ -76,28 +85,37 @@
 	}
 
 	&:has([data-interactive="coffeeCup"]:hover) {
-		[data-interactive="coffeeCup"] {
+		& [data-interactive="coffeeCup"] {
 			transform: translateX(8rem) translateY(3rem) rotate(15deg);
 		}
 	}
 
 	&:has([data-interactive="mobilePhone"]:hover) {
-		[data-interactive="mobilePhone"] {
+		& [data-interactive="mobilePhone"] {
 			z-index: 50;
 		}
-		[data-interactive="redPen"] {
-			transform: translateX(8rem) translateY(3rem) rotate(75deg);
-			@include m.smart {
+
+		& [data-interactive="redPen"] {
+			transform: translateX(8rem) translateY(3rem) rotate(25deg);
+			
+			@include m.mobile {
+				left: -30%;
+				top: 5%;
 				transform: translateX(1rem) translateY(1rem), rotate(5deg);
 			}
+			@include m.iphone {
+				left: -30%;
+				transform: translateX(-5rem) rotate(45deg);
+			}
 		}
-		[data-interactive="myPhoto"] {
-			transform: translateX(1rem) translateY(5rem) rotate(25deg);
-		}
-	}
 
-	@include m.mobile {
-		position: relative;
+
+		& [data-interactive="myPhoto"] {
+			transform: translateX(1rem) translateY(5rem) rotate(25deg);
+			@include m.mobile {
+				transform: translateX(8rem) translateY(1rem) rotate(25deg);
+			}
+		}
 	}
 }
 
@@ -120,10 +138,14 @@
 	}
 
 	:global(.redPen) {
-		left: 5rem;
-		top: 10rem;
-		transform: rotate(20deg);
+		left: 2rem;
+		top: 15rem;
+		transform: rotate(60deg);
 		z-index: 161;
+		@include m.mobile {
+			top: 3rem;
+			transform: rotate(15deg);
+		}
 	}
 
 	:global(.mobilePhone) {
@@ -158,11 +180,12 @@
 		z-index: 90;
 	}
 
-	:global(.mobilePhone) {
+	& :global(.mobilePhone) {
 		left: 7rem;
 		bottom: -20rem;
 		transform: rotate(-25deg);
 	}
+
 	& :global(.label) {
 		opacity: 0;
 	}

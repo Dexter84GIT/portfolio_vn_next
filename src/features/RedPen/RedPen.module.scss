@@ -24,14 +24,11 @@
 	@include m.mobile {
 		width: 22rem;
 		left: 0%;
-		top: 25%;
-		transform: rotate(65deg);
+		top: 15%;
+		transform: rotate(35deg);
 	}
 
 	@include m.iphone {
-		width: 22rem;
 		left: -20%;
-		top: 25%;
-		transform: rotate(65deg);
 	}
 }
