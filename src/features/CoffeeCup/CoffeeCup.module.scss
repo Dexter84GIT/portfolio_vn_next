@@ -6,16 +6,25 @@
 	width: 40rem;
 	right: -5%;
 	bottom: -10%;
+
 	& img {
 		width: 100%;
 		height: auto;
 	}
+
+	@include m.tablet {
+		width: 30rem;
+	}
+
 	@include m.mobile {
 		width: 18rem;
 		bottom: -20%;
 		right: -20%;
 	}
-	@include m.tablet {
-		width: 30rem;
+
+	@include m.iphone {
+		width: 25rem;
+		bottom: -10%;
+		right: -20%;
 	}
 }

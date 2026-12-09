@@ -29,16 +29,20 @@
 			opacity: 1;
 		}
 	}
-	@include m.mobile {
-		width: 15rem;
-		height: 30rem;
-		bottom: -5%;
-	}
+
 	@include m.tablet {
 		width: 22rem;
 		height: 44rem;
 		bottom: 0px;
 	}
+
+	@include m.iphone {
+		width: 20rem;
+		height: 38rem;
+		bottom: -5%;
+		left: -5%;
+	}
+
 }
 
 .body {
@@ -48,26 +52,30 @@
 	border-radius: 1.5rem;
 	overflow: hidden;
 	background: #111111;
-	
+
 
 	& img {
 		width: 100%;
 		height: auto;
 		opacity: 0;
 		transition: .3s ease-in;
+
 		@include m.mobile {
 			opacity: 1;
 		}
+
 		@include m.tablet {
 			opacity: 1;
 		}
 	}
 }
+
 .label {
 	position: absolute;
 	top: -5rem;
 	right: -5rem;
 	transform: rotate(10deg);
+
 	@include m.mobile {
 		opacity: 1;
 		top: -3rem;

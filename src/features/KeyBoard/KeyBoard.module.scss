@@ -10,33 +10,47 @@
 	transform: translateX(-50%) translateY(-50%) rotate(2deg);
 	margin: 0 auto;
 	cursor: pointer;
+
 	& img {
 		width: 100%;
 		height: auto;
 	}
+
 	&:hover .label {
 		opacity: 1;
 	}
+
+	@include m.tablet {
+		width: 150%;
+		transform: translateX(-50%) translateY(-70%) rotate(2deg);
+	}
+
 	@include m.mobile {
 		width: 150%;
 		left: 60%;
 	}
-	@include m.tablet {
-		width: 150%;
-			transform: translateX(-50%) translateY(-70%) rotate(2deg);
+
+	@include m.iphone {
+		width: 250%;
+		left: 60%;
 	}
 }
+
 .label {
 	position: absolute;
 	bottom: -4rem;
 	left: 10rem;
 	transform: rotate(5deg) translateY(5rem);
-	@include m.mobile {
-		opacity: 1;
-		bottom: 1rem;
-	}
+
+
+
 	@include m.tablet {
 		left: 30rem;
 		bottom: -2rem;
+	}
+
+	@include m.mobile {
+		opacity: 1;
+		bottom: 1rem;
 	}
 }

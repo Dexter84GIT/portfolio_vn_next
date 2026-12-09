@@ -57,44 +57,47 @@
 	}
 }
 
-.close {
+.btn {
 	position: absolute;
-	left: 5rem;
-	bottom: -10rem;
 	border: none;
-	background: #6f2410;
-	color: white;
 	width: 8rem;
 	height: 8rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
 	border-radius: 50%;
 	font-size: 2rem;
 	cursor: pointer;
+	text-align: center;
+	text-decoration: none;
+}
 
+.close {
+	left: 5rem;
+	bottom: -10rem;
+	background: #6f2410;
 	@include m.smart {
 		left: 0rem;
 	}
 }
 
-.action {
-	position: absolute;
+.zalo {
 	left: 20rem;
 	bottom: -10rem;
-	border: none;
 	background: #106f13;
-	color: white;
-	width: 8rem;
-	height: 8rem;
-	border-radius: 50%;
-	font-size: 2rem;
 	transform: rotate(10deg);
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	text-align: center;
-	text-decoration: none;
 
 	@include m.smart {
 		left: 15rem;
+	}
+}
+
+.telegram {
+	left: 12rem;
+	bottom: -15rem;
+	background: #0b598d;
+	@include m.smart {
+		left: 8rem;
 	}
 }

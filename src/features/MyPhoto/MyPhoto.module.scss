@@ -38,6 +38,10 @@
 		width: 19rem;
 		right: 0%;
 	}
+
+	@include m.iphone {
+		width: 18rem;
+	}
 }
 
 .border {
