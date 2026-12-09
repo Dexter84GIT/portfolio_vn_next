@@ -10,6 +10,7 @@ import { MobilePhone } from '../MobilePhone/MobilePhone'
 import { CallbackModal } from '../CallbackModal/CallbackModal'
 import { MyProjects } from '../MyProjects/MyProjects'
 import { AboutMe } from '../AboutMe/AboutMe'
+import { ExternalLinkModal } from '../ExternalLinkModal/ExternalLinkModal'
 
 import s from './MainPage.module.scss'
 
@@ -39,6 +40,19 @@ export const MainPage = () => {
 		setOpenProjects(false)
 	}
 
+	const [externalLink, setExternalLink] = useState<{
+		url: string
+		title: string
+	} | null>(null)
+
+	const openExternalLink = (url: string, title: string) => {
+		setExternalLink({ url, title })
+	}
+
+	const closeExternalLink = () => {
+		setExternalLink(null)
+	}
+
 	return (
 		<div className={`${s.wrap} 
 		${openProjects ? s.openProjects : ''}
@@ -48,16 +62,24 @@ export const MainPage = () => {
 			<RedPen onClick={letsOpenModal} />
 			<MyPhoto onClick={letsOpenAbout} />
 			<CoffeeCup />
-			<MobilePhone />
-			{openModal &&
+			<MobilePhone onExternalLink={openExternalLink} />
+			{/* {openModal &&
 				<CallbackModal open={openModal} />
-			}
+			} */}
 			{openProjects &&
-				<MyProjects open={openProjects} close={letsCloseProjects} />
+				<MyProjects open={openProjects} close={letsCloseProjects} onExternalLink={openExternalLink} />
 			}
 			{openAbout &&
-				<AboutMe open={openAbout} close={letsCloseAbout} />
+				<AboutMe open={openAbout}
+					close={letsCloseAbout}
+					onExternalLink={openExternalLink} />
 			}
+			<ExternalLinkModal
+				open={!!externalLink}
+				url={externalLink?.url ?? ''}
+				title={externalLink?.title ?? ''}
+				close={closeExternalLink}
+			/>
 		</div>
 	)
 }
